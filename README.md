@@ -19,7 +19,8 @@ Built for PHP 8.1+ and MySQL 5.7+ or MariaDB 10.3+, with no framework or build s
 |---|---|
 | Overview | New chats, ad leads, won value, delivery and read rates, top Click-to-WhatsApp ads |
 | Inbox | Real-time chats; enforces the 24-hour reply rule and switches to templates when the window is closed; ticks for sent, delivered and read |
-| Leads | Kanban pipeline (New › Contacted › Qualified › Won/Lost) with deal values; ad source shown on each card |
+| Leads | Kanban pipeline (New › Contacted › Qualified › Site visit › Won, plus Lost and Junk with a reason) with deal values; ad source shown on each card |
+| Integrations › Marketio | Sends each ad lead's stage to Marketio once a minute (cron worker), for cost per qualified lead and cost per sale. Phones go only as a SHA-256 hash |
 | Contacts | Add, CSV import, tags, opt-in tracking with source, start a chat with a template |
 | Broadcasts | Template to opted-in contacts (all, or by tag), `{name}` personalisation, live progress, auto-stop on account errors |
 | Templates | Sync from Meta, create new ones (variables, header, footer, quick replies) with a live preview |
@@ -34,4 +35,6 @@ Built for PHP 8.1+ and MySQL 5.7+ or MariaDB 10.3+, with no framework or build s
 - Data for each client is scoped to its workspace on every query.
 
 ## Local testing
+`php test/outcomes_test.php` checks the Marketio lead outcome rules.
+
 `test/mock_graph.php` imitates the Cloud API. Add `'graph_base' => 'http://127.0.0.1:9090'` to config.php to use it. Never set this in production.

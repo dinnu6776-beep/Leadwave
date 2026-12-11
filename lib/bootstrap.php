@@ -12,6 +12,7 @@ require_once __DIR__ . '/Segments.php';
 require_once __DIR__ . '/Commerce.php';
 require_once __DIR__ . '/WorkflowEngine.php';
 require_once __DIR__ . '/AutomationEngine.php';
+require_once __DIR__ . '/Outcomes.php';
 
 $cfgFile = LW_ROOT . '/config.php';
 if (!is_file($cfgFile)) {

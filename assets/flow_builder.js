@@ -698,7 +698,7 @@ const FlowStudio = (() => {
           <select id="in-ctype"><option value="">Keep current</option><option value="b2c" ${s.customer_type==='b2c'?'selected':''}>B2C (Household)</option><option value="b2b" ${s.customer_type==='b2b'?'selected':''}>B2B (Wholesale / Business)</option></select>
         </label>
         <label>Move Lead Pipeline Stage
-          <select id="in-stage"><option value="">Keep current</option>${['new','contacted','qualified','won','lost'].map(st=>`<option value="${st}" ${s.lead_stage===st?'selected':''}>${st.toUpperCase()}</option>`).join('')}</select>
+          <select id="in-stage"><option value="">Keep current</option>${['new','contacted','qualified','site_visit','won','lost','junk'].map(st=>`<option value="${st}" ${s.lead_stage===st?'selected':''}>${st.replace('_',' ').toUpperCase()}</option>`).join('')}</select>
         </label>`;
     } else if (s.type === 'payment_link') {
       html += `<p class="muted small">Automatically calculates basket + shipping, offers <b>Pay Online (Razorpay UPI / Card)</b> and/or <b>Cash on Delivery</b>, confirms the order on payment, and continues along the wire.</p>`;

@@ -563,4 +563,6 @@ function fetch_and_cache_inbound_media(int $wsId, array $acct, int $msgId, strin
     return ['path' => $relPath, 'mime' => $mime, 'filename' => $cleanName];
 }
 
-const LEAD_STAGES = ['new' => 'New', 'contacted' => 'Contacted', 'qualified' => 'Qualified', 'won' => 'Won', 'lost' => 'Lost'];
+const LEAD_STAGES = ['new' => 'New', 'contacted' => 'Contacted', 'qualified' => 'Qualified', 'site_visit' => 'Site visit', 'won' => 'Won', 'lost' => 'Lost', 'junk' => 'Junk'];
+/** Why a lead was marked junk. Same keys as Marketio's lead outcomes. */
+const JUNK_REASONS = ['wrong_number' => 'Wrong number', 'not_interested' => 'Not interested', 'outside_area' => 'Outside service area', 'spam' => 'Spam', 'duplicate' => 'Duplicate', 'no_budget' => 'No budget', 'other' => 'Other'];

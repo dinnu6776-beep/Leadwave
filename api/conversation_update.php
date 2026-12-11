@@ -13,7 +13,13 @@ if (!$conv) json_out(['error' => 'Chat not found'], 404);
 
 if (isset($in['lead_stage'])) {
     if (!isset(LEAD_STAGES[$in['lead_stage']])) json_out(['error' => 'Unknown stage'], 400);
-    q('UPDATE conversations SET lead_stage = ? WHERE id = ?', [$in['lead_stage'], $conv['id']]);
+    // The junk reason only means something while the lead is junk.
+    q('UPDATE conversations SET lead_stage = ?, junk_reason = IF(? = \'junk\', junk_reason, NULL) WHERE id = ?', [$in['lead_stage'], $in['lead_stage'], $conv['id']]);
+}
+if (array_key_exists('junk_reason', $in)) {
+    $r = (string)($in['junk_reason'] ?? '');
+    if ($r !== '' && !isset(JUNK_REASONS[$r])) json_out(['error' => 'Unknown junk reason'], 400);
+    q("UPDATE conversations SET junk_reason = ? WHERE id = ? AND lead_stage = 'junk'", [$r === '' ? null : $r, $conv['id']]);
 }
 if (array_key_exists('lead_value', $in)) {
     $v = $in['lead_value'] === '' || $in['lead_value'] === null ? null : (float)$in['lead_value'];

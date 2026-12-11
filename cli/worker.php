@@ -26,6 +26,13 @@ try {
 }
 
 
+// Send changed ad lead stages to Marketio (one request per connected workspace)
+try {
+    $out['marketio_outcomes'] = outcome_sync_all();
+} catch (Throwable $e) {
+    $out['marketio_err'] = $e->getMessage();
+}
+
 // 1) Refresh account quality rating & live messaging limit from Meta once every ~2 hours
 if ((int)date('i') === 7 && ((int)date('G') % 2 === 0)) {
     foreach (rows('SELECT a.* FROM wa_accounts a JOIN workspaces w ON w.id = a.workspace_id WHERE w.status = "active"') as $acct) {

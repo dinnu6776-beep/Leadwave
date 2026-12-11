@@ -102,6 +102,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('integrations.php');
     }
 
+    if ($section === 'marketio') {
+        $cur = row('SELECT * FROM workspace_integrations WHERE workspace_id = ?', [$wsId]) ?: [];
+        $url = trim((string)($_POST['marketio_url'] ?? ''));
+        $key = trim((string)($_POST['marketio_key'] ?? ''));
+        $client = trim((string)($_POST['marketio_client_id'] ?? ''));
+        $enabled = !empty($_POST['marketio_enabled']) ? 1 : 0;
+        if ($url !== '' && !marketio_endpoint($url)) { flash('Enter the Marketio address starting with https://, for example https://marketio.quickinsightsolutions.com', 'err'); redirect('integrations.php'); }
+        if ($key !== '' && !marketio_key_ok($key)) { flash('That key does not look like a Marketio key. Copy the whole key that starts with mk_live_ from Marketio.', 'err'); redirect('integrations.php'); }
+        if ($client !== '' && !marketio_client_id_ok($client)) { flash('The Marketio client ID can use letters, digits and _ . : - only.', 'err'); redirect('integrations.php'); }
+        $keyEnc = $key !== '' ? enc($key) : ($cur['marketio_key_enc'] ?? null);
+        if ($enabled && ($url === '' || !$keyEnc)) { flash('Add the Marketio address and key before turning on sending.', 'err'); redirect('integrations.php'); }
+        // The first time sending is turned on, start from now, or from 30 days back if the owner asked for it.
+        $since = $cur['marketio_since'] ?? null;
+        if ($enabled && !$since) {
+            $since = date('Y-m-d H:i:s', !empty($_POST['marketio_backfill']) ? strtotime('-' . OUTCOME_BACKFILL_DAYS . ' days') : time());
+        }
+        q('INSERT INTO workspace_integrations (workspace_id, marketio_url, marketio_key_enc, marketio_client_id, marketio_enabled, marketio_since, marketio_retry_at, marketio_fail_count, updated_at)
+           VALUES (?,?,?,?,?,?,NULL,0,NOW())
+           ON DUPLICATE KEY UPDATE marketio_url = VALUES(marketio_url), marketio_key_enc = VALUES(marketio_key_enc), marketio_client_id = VALUES(marketio_client_id),
+             marketio_enabled = VALUES(marketio_enabled), marketio_since = VALUES(marketio_since), marketio_retry_at = NULL, marketio_fail_count = 0, updated_at = NOW()',
+            [$wsId, $url ?: null, $keyEnc, $client ?: null, $enabled, $since]);
+        flash($enabled ? 'Marketio settings saved. Ad leads go to Marketio within a minute of each stage change.' : 'Marketio settings saved. Sending is off.');
+        redirect('integrations.php');
+    }
+
     if ($section === 'rate_card' && is_superadmin()) {
         q("INSERT INTO rate_cards (country, currency, marketing_rate, utility_rate, authentication_rate, service_rate, free_service_monthly, updated_at)
            VALUES ('IN', 'INR', ?, ?, ?, ?, ?, NOW())
@@ -245,6 +270,29 @@ layout_start('Integrations & rules', 'integrations');
       <label>Marketing API Access Token (<code>ads_read</code>) <input type="password" name="meta_ads_token" placeholder="<?= !empty($int['meta_ads_token']) ? '•••••••• (saved — enter to replace)' : 'EAAG...' ?>"></label>
       <label class="check"><input type="checkbox" name="meta_capi_enabled" value="1" <?= !empty($int['meta_capi_enabled']) ? 'checked' : '' ?>> Send Order &amp; Qualified Lead events to Meta CAPI</label>
       <button class="btn primary">Save Meta Ads settings</button>
+    </form>
+
+    <?php $mioPending = !empty($int['marketio_enabled']) ? outcome_pending_count($wsId, $int['marketio_since'] ?? null) : 0; ?>
+    <form method="post" class="card">
+      <?= csrf_field() ?><input type="hidden" name="section" value="marketio">
+      <h3>Marketio lead outcomes</h3>
+      <p class="muted small">Sends each ad lead's stage (New, Qualified, Site visit, Won, Junk and the rest) to Marketio, so it can show cost per qualified lead and cost per sale. Phone numbers are sent only as a one-way hash.</p>
+      <label>Marketio address <input name="marketio_url" value="<?= h($int['marketio_url'] ?? '') ?>" placeholder="https://marketio.quickinsightsolutions.com"></label>
+      <label>LeadWave key from Marketio (Lead outcomes page) <input type="password" name="marketio_key" autocomplete="off" placeholder="<?= !empty($int['marketio_key_enc']) ? '•••••••• (saved — enter to replace)' : 'mk_live_...' ?>"></label>
+      <label>Marketio client ID for this workspace <input name="marketio_client_id" value="<?= h($int['marketio_client_id'] ?? '') ?>" placeholder="Shown next to the client in Marketio"></label>
+      <label class="check"><input type="checkbox" name="marketio_enabled" value="1" <?= !empty($int['marketio_enabled']) ? 'checked' : '' ?>> Send ad lead stages to Marketio</label>
+      <?php if (empty($int['marketio_since'])): ?>
+        <label class="check"><input type="checkbox" name="marketio_backfill" value="1"> Also send ad leads from the last <?= OUTCOME_BACKFILL_DAYS ?> days</label>
+      <?php endif; ?>
+      <?php if (!empty($int['marketio_enabled'])): ?>
+        <p class="small">
+          <?= $int['marketio_last_ok_at'] ? 'Last sent ' . h(time_ago($int['marketio_last_ok_at'])) . '.' : 'Nothing sent yet.' ?>
+          <?= $mioPending ? (int)$mioPending . ' lead update(s) waiting.' : 'Nothing waiting.' ?>
+          <?php if (!empty($int['marketio_retry_at'])): ?>Next try <?= h(date('d M H:i', strtotime((string)$int['marketio_retry_at']))) ?>.<?php endif; ?>
+        </p>
+        <?php if (!empty($int['marketio_last_error'])): ?><p class="small err-t"><?= h($int['marketio_last_error']) ?></p><?php endif; ?>
+      <?php endif; ?>
+      <button class="btn primary">Save Marketio settings</button>
     </form>
 
     <?php if (is_superadmin()): ?>

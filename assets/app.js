@@ -59,7 +59,8 @@ const LW = (() => {
   }
 
   /* ---------------- Inbox ---------------- */
-  function inbox(stages) {
+  function inbox(stages, agents, workflows, junkReasons) {
+    junkReasons = junkReasons || {};
     const st = { f: 'all', q: '', open: 0, lastId: 0, conv: null, timer: null, lastDay: '' };
     const convsEl = $('#convs'), threadEl = $('#thread'), detailEl = $('#detail');
 
@@ -213,6 +214,9 @@ const LW = (() => {
         ${c.ad ? `<h4>Came from a Meta ad</h4><div class="adbox"><b>${esc(c.ad.headline || 'Click-to-WhatsApp ad')}</b>${c.ad.body ? esc(c.ad.body).slice(0, 160) + '<br>' : ''}<span class="muted small">${esc(c.ad.type || '')} ID ${esc(c.ad.id)}</span>${c.ad.url ? `<br><a href="${esc(c.ad.url)}" target="_blank" rel="noopener">View ad ↗</a>` : ''}</div>` : ''}
         <h4>Lead stage</h4>
         <div class="stages">${Object.entries(stages).map(([k, v]) => `<button data-s="${k}" class="${c.lead_stage === k ? 'on st-' + k : ''}">${v}</button>`).join('')}</div>
+        <label id="d-junk-wrap" class="${c.lead_stage === 'junk' ? '' : 'hidden'}">Why is it junk?
+          <select id="d-junk"><option value="">Choose a reason…</option>${Object.entries(junkReasons).map(([k, v]) => `<option value="${k}" ${c.junk_reason === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
+        </label>
         <h4>Deal value (₹)</h4><input id="d-value" type="number" min="0" step="1" value="${esc(c.lead_value ?? '')}" placeholder="e.g. 45000">
         <h4>Contact</h4>
         <label>Name <input id="d-name" value="${esc(c.name || '')}"></label>
@@ -229,7 +233,10 @@ const LW = (() => {
       $$('.stages button', detailEl).forEach(b => b.onclick = () => {
         $$('.stages button', detailEl).forEach(x => x.className = '');
         b.className = 'on st-' + b.dataset.s; c.lead_stage = b.dataset.s; save({ lead_stage: b.dataset.s });
+        $('#d-junk-wrap').classList.toggle('hidden', b.dataset.s !== 'junk');
+        if (b.dataset.s !== 'junk') { c.junk_reason = null; $('#d-junk').value = ''; }
       });
+      $('#d-junk').onchange = e => { c.junk_reason = e.target.value || null; save({ junk_reason: e.target.value }); };
       $('#d-value').onchange = e => save({ lead_value: e.target.value });
       ['name', 'email', 'tags', 'notes'].forEach(k => $('#d-' + k).onchange = e => save({ [k]: e.target.value }));
       $('#d-opt').onchange = e => save({ opted_in: e.target.checked });

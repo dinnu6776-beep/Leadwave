@@ -98,6 +98,13 @@ function lw_migrate(): array
         // Mid-flow quiet-chat reminder timestamps
         ['workflow_runs', 'reminded_2h_at', 'DATETIME NULL'],
         ['workflow_runs', 'reminded_24h_at', 'DATETIME NULL'],
+
+        // Lead outcomes sent to Marketio
+        ['conversations', 'junk_reason', 'VARCHAR(30) NULL'],
+        ['conversations', 'outcome_stage', 'VARCHAR(20) NULL'],
+        ['conversations', 'outcome_value', 'DECIMAL(12,2) NULL'],
+        ['conversations', 'outcome_junk_reason', 'VARCHAR(30) NULL'],
+        ['conversations', 'outcome_sent_at', 'DATETIME NULL'],
     ];
 
     foreach ($cols as [$t, $c, $def]) {
@@ -105,6 +112,13 @@ function lw_migrate(): array
             db()->exec("ALTER TABLE `$t` ADD COLUMN `$c` $def");
             $log[] = "Added $t.$c";
         }
+    }
+
+    // Lead stages: add Site visit and Junk (kept as ENUM so existing indexes stay valid)
+    $stageType = strtolower((string)val('SELECT COLUMN_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', ['conversations', 'lead_stage']));
+    if ($stageType !== '' && (!str_contains($stageType, "'site_visit'") || !str_contains($stageType, "'junk'"))) {
+        db()->exec("ALTER TABLE `conversations` MODIFY COLUMN `lead_stage` ENUM('new','contacted','qualified','site_visit','won','lost','junk') NOT NULL DEFAULT 'new'");
+        $log[] = 'Added Site visit and Junk lead stages';
     }
 
     // Widen broadcasts.status from strict ENUM to VARCHAR(20) so 'scheduled' & 'paused' work cleanly
@@ -492,6 +506,25 @@ function lw_migrate(): array
         if (!$hasTable($name)) {
             db()->exec($sql);
             $log[] = "Created table $name";
+        }
+    }
+
+    // Columns on tables that the loop above may have only just created
+    $lateCols = [
+        ['workspace_integrations', 'marketio_url', 'VARCHAR(255) NULL'],
+        ['workspace_integrations', 'marketio_key_enc', 'TEXT NULL'],
+        ['workspace_integrations', 'marketio_client_id', 'VARCHAR(128) NULL'],
+        ['workspace_integrations', 'marketio_enabled', 'TINYINT(1) NOT NULL DEFAULT 0'],
+        ['workspace_integrations', 'marketio_since', 'DATETIME NULL'],
+        ['workspace_integrations', 'marketio_last_ok_at', 'DATETIME NULL'],
+        ['workspace_integrations', 'marketio_last_error', 'VARCHAR(500) NULL'],
+        ['workspace_integrations', 'marketio_retry_at', 'DATETIME NULL'],
+        ['workspace_integrations', 'marketio_fail_count', 'INT NOT NULL DEFAULT 0'],
+    ];
+    foreach ($lateCols as [$t, $c, $def]) {
+        if ($hasTable($t) && !$hasCol($t, $c)) {
+            db()->exec("ALTER TABLE `$t` ADD COLUMN `$c` $def");
+            $log[] = "Added $t.$c";
         }
     }
 

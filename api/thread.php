@@ -79,7 +79,7 @@ json_out([
         'wa_id' => $conv['wa_id'], 'email' => $conv['email'], 'tags' => $conv['tags'], 'notes' => $conv['notes'],
         'city' => $conv['city'] ?? '', 'customer_type' => $conv['customer_type'] ?? 'unknown',
         'opted_in' => (bool)$conv['opted_in'], 'source' => $conv['source'], 'contact_id' => (int)$conv['contact_id'],
-        'lead_stage' => $conv['lead_stage'], 'lead_value' => $conv['lead_value'],
+        'lead_stage' => $conv['lead_stage'], 'lead_value' => $conv['lead_value'], 'junk_reason' => $conv['junk_reason'] ?? null,
         'window_open' => $windowLeft > 0, 'window_left_h' => round($windowLeft / 3600, 1),
         'fep_open' => $fepLeft > 0, 'fep_left_h' => round($fepLeft / 3600, 1),
         'ad' => $conv['ad_source_id'] ? [

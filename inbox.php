@@ -64,4 +64,4 @@ $detailScript = <<<'HTML'
   });
 </script>
 HTML;
-layout_end('<script>LW.inbox(' . json_encode(LEAD_STAGES) . ', ' . json_encode($agents) . ', ' . json_encode($workflows) . ');</script>' . $detailScript);
+layout_end('<script>LW.inbox(' . json_encode(LEAD_STAGES) . ', ' . json_encode($agents) . ', ' . json_encode($workflows) . ', ' . json_encode(JUNK_REASONS) . ');</script>' . $detailScript);
