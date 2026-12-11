@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://leadswave.digital/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/features</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/features"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/features"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/pricing</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/pricing"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/landing-pages</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/landing-pages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/landing-pages"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/freetrial</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/freetrial"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/freetrial"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/about</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/about"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/contact</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/contact"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/privacy"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/terms</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/terms"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/refund-policy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/refund-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/refund-policy"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/data-deletion</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leadswave.digital/data-deletion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leadswave.digital/data-deletion"/>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/llms.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://leadswave.digital/llms-full.txt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

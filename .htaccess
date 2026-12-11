@@ -1,0 +1,48 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block direct access to internals
+RewriteRule ^(lib|install|cli)/ - [F,L]
+
+# Common misspelling and old names
+RewriteRule ^freetrail/?$ /freetrial [R=301,L]
+RewriteRule ^free-trial/?$ /freetrial [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy [R=301,L]
+RewriteRule ^app/?$ /dashboard [R=301,L]
+
+# Published landing pages: /p/your-page
+RewriteRule ^p/([a-z0-9][a-z0-9-]{1,60})/?$ lp.php?slug=$1 [L,QSA]
+
+# Clean URLs: /pricing -> pricing.php, /login -> login.php, /dashboard -> dashboard.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([a-z0-9_-]+)/?$ $1.php [L,QSA]
+
+ErrorDocument 404 /404.php
+
+<FilesMatch "^(config\.php|config\.sample\.php|\.installed|.*\.sql|.*\.md)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>

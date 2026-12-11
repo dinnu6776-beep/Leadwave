@@ -1,0 +1,93 @@
+# LeadWave: full product details
+
+> LeadWave (https://leadswave.digital) is an official WhatsApp Business API platform for small businesses and marketing agencies, built by QuickInsight Marketing Solutions Pvt Ltd, Hyderabad, India (a Meta Tech Provider). Plans start at ₹999 per month; 14-day free trial, no card required.
+
+## What LeadWave does
+
+LeadWave helps businesses that get customers on WhatsApp answer every lead, follow up automatically, and see which ads produce sales.
+
+### Shared team inbox
+- All WhatsApp conversations in one inbox for the whole team
+- Manual or round-robin assignment of new chats
+- Tags, lead stages, notes and contact history
+- Business hours, holidays and after-hours away messages
+
+### Broadcasts (campaigns)
+- Send approved WhatsApp templates to opted-in contacts, with image, video or PDF headers and buttons
+- Audience segments by tag, lead source, city, customer type and order history
+- Marketing frequency cap and automatic pacing to Meta's daily messaging limit
+- Cost estimate before sending; sent, delivered, read, replied and failed counts after
+- Only opted-in contacts receive broadcasts; STOP replies opt people out automatically
+
+### Chatbot flows and automations
+- Visual chatbot flow builder
+- Workflows with wait steps and branching
+- Automations Studio with ready playbooks: ad lead to Google Sheet plus greeting flow, Day 2 and Day 5 no-reply follow-up, order shipped and delivered alerts
+- Built-in 2-hour and 24-hour abandoned cart recovery
+
+### Ad attribution
+- Identifies the Click-to-WhatsApp ad, ad set and campaign behind each lead
+- Sends Purchase and Qualified Lead events back to Meta Ads through the Conversions API
+
+### Landing pages
+- Landing page builder with templates
+- Leads go straight to WhatsApp and the inbox
+- Meta Pixel and GA4 support, opt-in checkbox for WhatsApp consent
+
+### Commerce
+- Product catalog and order management
+- Razorpay payment links (UPI and cards) and cash on delivery
+- Free-delivery threshold and delivery fee rules
+
+### Templates
+- Create WhatsApp message templates inside LeadWave (text, image, video or PDF header, quick-reply and website buttons) and submit them to Meta for approval
+
+### Integrations
+- Google Sheets sync for leads and orders
+- Meta Conversions API
+- Razorpay
+
+## Getting started
+
+1. Sign up at https://leadswave.digital/freetrial (14-day free trial, no card).
+2. Connect your WhatsApp number by logging in with Facebook (Meta Embedded Signup) and verifying it by OTP. Takes about 3 minutes.
+3. Create templates, import opted-in contacts, and start chatting and sending campaigns.
+
+## Pricing (per month, INR)
+
+| Plan | Price |
+| --- | --- |
+| Starter | ₹999 |
+| Growth | ₹2,499 |
+| Agency | ₹5,999 |
+
+WhatsApp messaging charges are set by Meta and billed separately. Replies within 24 hours of a customer's last message are free; business-initiated template messages are charged per message at Meta's published rates.
+
+## Who it is for
+
+Clinics and hospitals, real estate developers, coaching institutes and schools, interior designers, D2C and e-commerce brands, restaurants, local services, and digital marketing agencies managing WhatsApp for multiple clients. Available to businesses worldwide.
+
+## Frequently asked questions
+
+**Is LeadWave the official WhatsApp API?**
+Yes. LeadWave connects to the WhatsApp Business Platform (Cloud API) run by Meta. Businesses get a verified display name and messages go through Meta's servers, not unofficial tools that get numbers banned.
+
+**Can I use my current WhatsApp number?**
+Usually yes. A number on the WhatsApp Business app can be moved to the API. A new number can also be set up for LeadWave.
+
+**What does WhatsApp itself charge?**
+Replies within 24 hours of a customer's last message are free. Template messages a business starts are charged by Meta per message, billed to the business's WhatsApp account. LeadWave's plan fee is separate.
+
+**Can I message people who never contacted me?**
+Only if they agreed to hear from you, for example through the opt-in box on a LeadWave landing page. LeadWave records opt-ins and handles STOP replies automatically.
+
+**What happens when the trial ends?**
+Data stays safe. Choose a plan to continue, or ask for the account to be deleted. Nothing is charged automatically.
+
+## Company and contact
+
+- Company: QuickInsight Marketing Solutions Pvt Ltd, Hyderabad, Telangana, India (incorporated 2020)
+- Founder: Dinesh Reddy, performance marketer with 8 to 10+ years of experience and ₹5 Cr+ ad spend managed across 50+ clients
+- WhatsApp: +91 90597 46776
+- Email: quickinsightsolutions@gmail.com
+- Website: https://leadswave.digital

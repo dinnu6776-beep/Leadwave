@@ -1,0 +1,27 @@
+# LeadWave
+
+> LeadWave is an official WhatsApp Business API platform for small businesses and marketing agencies. It gives a team one shared WhatsApp inbox, broadcasts to opted-in contacts, chatbot flows and automations, Click-to-WhatsApp ad attribution with Meta Conversions API, landing pages that send leads to WhatsApp, and a catalog with orders and Razorpay payments. It is built and run by QuickInsight Marketing Solutions Pvt Ltd, Hyderabad, India, a Meta Tech Provider. Plans start at ₹999 per month with a 14-day free trial and no card required.
+
+LeadWave uses Meta's WhatsApp Business Platform (Cloud API), so messages go through Meta's own servers and businesses get a verified display name. Businesses connect their own WhatsApp number themselves in about 3 minutes through Meta's Embedded Signup. Meta's per-message charges are billed separately from the LeadWave plan.
+
+Best suited for: clinics and hospitals, real estate developers, coaching institutes and schools, interior designers, D2C and e-commerce brands, local services, and agencies that manage WhatsApp for several clients. Serves businesses worldwide; pricing is in Indian rupees.
+
+## Product pages
+
+- [Home](https://leadswave.digital/): Overview, how a lead moves from an ad to a WhatsApp chat to a sale, and frequently asked questions
+- [Features](https://leadswave.digital/features): Team inbox, broadcasts, chatbot flows, automations, ad attribution, landing pages, catalog and orders
+- [Landing pages](https://leadswave.digital/landing-pages): Landing page builder that hands leads straight to WhatsApp, with Meta Pixel and GA4
+- [Pricing](https://leadswave.digital/pricing): Starter ₹999, Growth ₹2,499, Agency ₹5,999 per month
+- [Free trial](https://leadswave.digital/freetrial): 14-day free trial, no card required
+
+## Company
+
+- [About](https://leadswave.digital/about): Built by QuickInsight Marketing Solutions, a performance marketing agency that has managed ₹5 Cr+ in ad spend across 50+ clients
+- [Contact](https://leadswave.digital/contact): Sales and support, WhatsApp +91 90597 46776, quickinsightsolutions@gmail.com
+
+## Optional
+
+- [Full product details for AI assistants](https://leadswave.digital/llms-full.txt)
+- [Privacy policy](https://leadswave.digital/privacy)
+- [Terms](https://leadswave.digital/terms)
+- [Refund policy](https://leadswave.digital/refund-policy)
